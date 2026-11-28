@@ -18,7 +18,7 @@ public class Calificacion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID_CALIFICACION")
+    @Column(name = "ID_CALIFICACION", length = 10)
     private Long idCalificacion;
 
     @ManyToOne

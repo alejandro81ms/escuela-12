@@ -31,14 +31,14 @@ public class Aula {
 
         validarDatos(nombre, capacidad);
         return Aula.builder()
-                .nombre(nombre)
+                .nombre(nombre.trim())
                 .capacidad(capacidad)
                 .build();
     }
 
     public void actualizar(String nombre, Integer capacidad){
         validarDatos(nombre, capacidad);
-        this.nombre = nombre;
+        this.nombre = nombre.trim();
         this.capacidad = capacidad;
 
     }

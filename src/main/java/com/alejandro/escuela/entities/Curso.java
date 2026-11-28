@@ -18,7 +18,7 @@ public class Curso {
     @Column(name = "ID_CURSO", length = 10)
     private Long idCurso;
 
-    @Column(name = "NOMBRE", length = 100, nullable = false)
+    @Column(name = "NOMBRE", length = 100, nullable = false, unique = true)
     private String nombre;
 
     @Column(name = "DESCRIPCION", length = 200)
@@ -32,8 +32,8 @@ public class Curso {
     public static Curso crear(String nombre, String descripcion, Integer creditos) {
         validarDatos(nombre, descripcion, creditos);
         return Curso.builder()
-                .nombre(nombre)
-                .descripcion(descripcion)
+                .nombre(nombre.trim())
+                .descripcion(descripcion.trim())
                 .creditos(creditos)
                 .build();
     }
@@ -41,8 +41,8 @@ public class Curso {
 
     public void actualizar(String nombre, String descripcion, Integer creditos){
         validarDatos(nombre, descripcion, creditos);
-        this.nombre = nombre;
-        this.descripcion = nombre;
+        this.nombre = nombre.trim();
+        this.descripcion = nombre.trim();
         this.creditos = creditos;
 
     }

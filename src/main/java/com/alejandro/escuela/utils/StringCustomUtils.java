@@ -13,6 +13,12 @@ public class StringCustomUtils {
         return fecha == null ? null : fecha.format(formato);
     }
 
+    public static <T> void validarDatoVacioGenerico(T texto, String mensaje){
+        if (texto == null){
+            throw new DatoInvalidoException(texto + " es requerido");
+        }
+    }
+
     public static void validarNoVacio(String texto, String mensaje){
         if (texto == null || texto.isBlank())
             throw new DatoInvalidoException(mensaje);
