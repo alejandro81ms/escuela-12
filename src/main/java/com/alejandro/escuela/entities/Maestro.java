@@ -17,7 +17,7 @@ public class Maestro {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID_MAESTRO")
+    @Column(name = "ID_MAESTRO", length = 10)
     private Long id;
 
     @Column(name = "NOMBRE", length = 50, nullable = false)
@@ -43,11 +43,11 @@ public class Maestro {
         validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, telefono);
 
         return Maestro.builder()
-                .nombre(nombre)
-                .apellidoPaterno(apellidoPaterno)
-                .apellidoMaterno(apellidoMaterno)
-                .email(email)
-                .telefono(telefono)
+                .nombre(nombre.trim())
+                .apellidoPaterno(apellidoPaterno.trim())
+                .apellidoMaterno(apellidoMaterno.trim())
+                .email(email.trim())
+                .telefono(telefono.trim())
                 .build();
     }
 
@@ -55,10 +55,10 @@ public class Maestro {
                                      String email, String telefono){
         validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, telefono);
 
-        this.nombre=nombre;
-        this.apellidoPaterno = apellidoPaterno;
-        this.apellidoMaterno = apellidoMaterno;
-        this.email = email;
+        this.nombre=nombre.trim();
+        this.apellidoPaterno = apellidoPaterno.trim();
+        this.apellidoMaterno = apellidoMaterno.trim();
+        this.email = email.trim();
         this.telefono = telefono;
     }
 

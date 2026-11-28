@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Currency;
 import org.springframework.boot.autoconfigure.web.WebProperties;
+import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
 
@@ -21,7 +22,7 @@ public class Alumno {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID_ALUMNO")
+    @Column(name = "ID_ALUMNO", length = 10)
     private Long idAlumno;
 
     @Column(name = "NOMBRE", length = 50, nullable = false)
@@ -33,10 +34,10 @@ public class Alumno {
     @Column(name = "APELLIDO_MATERNO", length = 50, nullable = false)
     private String apellidoMaterno;
 
-    @Column(name = "EMAIL", length = 100, nullable = false)
+    @Column(name = "EMAIL", length = 100, nullable = false, unique = true)
     private String email;
 
-    @Column(name = "MATRICULA", length = 10, nullable = false)
+    @Column(name = "MATRICULA", length = 10, nullable = false, unique = true)
     private String matricula;
 
     @Column(name = "FECHA_INGRESO")
@@ -50,25 +51,25 @@ public class Alumno {
     ){
         validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, matricula);
         return Alumno.builder()
-                .nombre(nombre)
-                .apellidoPaterno(apellidoPaterno)
-                .apellidoMaterno(apellidoMaterno)
-                .email(email)
-                .matricula(matricula)
+                .nombre(nombre.trim())
+                .apellidoPaterno(apellidoPaterno.trim())
+                .apellidoMaterno(apellidoMaterno.trim())
+                .email(email.trim())
+                .matricula(matricula.trim())
+                .fechaIngreso(LocalDate.now())
                 .build();
     }
 
     public void actualizar(
             String nombre, String apellidoPaterno, String apellidoMaterno,
-            String email, String matricula
+            String email, String matricula, LocalDate fechaIngreso
     ){
-        validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, matricula );
-        this.nombre = nombre;
-        this.apellidoPaterno = nombre;
-        this.apellidoMaterno = apellidoPaterno;
-        this.email = email;
-        this.matricula = matricula;
-
+        validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, matricula);
+        this.nombre = nombre.trim();
+        this.apellidoPaterno = nombre.trim();
+        this.apellidoMaterno = apellidoPaterno.trim();
+        this.email = email.trim();
+        this.matricula = matricula.trim();
     }
 
     public static void validarDatos(
@@ -89,6 +90,7 @@ public class Alumno {
 
         StringCustomUtils.validarNoVacio(matricula, "La matricula es requerida");
         StringCustomUtils.validarTamanio(matricula, 10, 10, "La matricula debe tener 10 caracteres");
+
 
     }
 

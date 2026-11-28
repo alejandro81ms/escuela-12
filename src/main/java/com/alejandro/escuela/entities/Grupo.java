@@ -1,7 +1,6 @@
 package com.alejandro.escuela.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -14,13 +13,32 @@ import lombok.NoArgsConstructor;
 @Getter @Builder
 public class Grupo {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ID_GRUPO", length = 10)
     private Long idGrupo;
 
-    private Long idCurso;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ID_CURSO", nullable = false)
+    private Curso Curso;
 
-    private Long idMaestro;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ID_MAESTRO", nullable = false)
+    private Maestro Maestro;
 
-    private Long idAula;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ID_AULA", nullable = false)
+    private Aula Aula;
 
+    @Column(name = "PERDIODO", nullable = false)
     private String periodo;
+
+
+    public static void validarNoVacioGenerico(){}
+
+    public static Grupo crear(String periodo){
+        return  Grupo.builder()
+                .periodo(periodo.trim())
+                .build();
+    }
 }
