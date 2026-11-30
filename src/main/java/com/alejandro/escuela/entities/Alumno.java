@@ -1,5 +1,6 @@
 package com.alejandro.escuela.entities;
 
+import com.alejandro.escuela.exceptions.DatoInvalidoException;
 import com.alejandro.escuela.utils.StringCustomUtils;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
@@ -12,6 +13,8 @@ import org.springframework.boot.autoconfigure.web.WebProperties;
 import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "ALUMNOS")
@@ -23,7 +26,7 @@ public class Alumno {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_ALUMNO", length = 10)
-    private Long idAlumno;
+    private Long id;
 
     @Column(name = "NOMBRE", length = 50, nullable = false)
     private String nombre;
@@ -44,9 +47,20 @@ public class Alumno {
     private LocalDate fechaIngreso;
 
 
+    @OneToMany(mappedBy = "alumno", cascade = CascadeType.ALL)
+    private List<Inscripcion> inscripciones;
+
+
+    public void agregarInscripcion(Inscripcion inscripcion){
+        if (inscripcion == null)
+            throw new DatoInvalidoException("La inscripción es requerida");
+
+        this.inscripciones.add(inscripcion);
+    }
+
     public static Alumno crear(
             String nombre, String apellidoPaterno, String apellidoMaterno,
-            String email, String matricula
+            String email, String matricula, Inscripcion inscripcion
 
     ){
         validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, matricula);
@@ -57,6 +71,7 @@ public class Alumno {
                 .email(email.trim())
                 .matricula(matricula.trim())
                 .fechaIngreso(LocalDate.now())
+                .inscripciones(new ArrayList<>())
                 .build();
     }
 

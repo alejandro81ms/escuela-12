@@ -8,6 +8,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Entity
 @Table(name = "AULAS")
 @AllArgsConstructor
@@ -18,7 +20,7 @@ public class Aula {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_AULA", length = 10)
-    private Long idAula;
+    private Long id;
 
     @Column(name = "NOMBRE", length = 30, nullable = false, unique = true)
     private String nombre;
@@ -26,6 +28,9 @@ public class Aula {
     @Column(name = "CAPACIDAD", length = 4, nullable = false)
     private Integer capacidad;
 
+    //Relaciones
+    @OneToMany(mappedBy = "aula", cascade = CascadeType.ALL)
+    private List<Grupo> grupos;
 
     public static Aula crear(String nombre, Integer capacidad){
 

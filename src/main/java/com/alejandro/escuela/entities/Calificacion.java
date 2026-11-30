@@ -19,9 +19,9 @@ public class Calificacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_CALIFICACION", length = 10)
-    private Long idCalificacion;
+    private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ID_INSCRIPCION", nullable = false)
     private Inscripcion inscripcion;
 
@@ -35,6 +35,10 @@ public class Calificacion {
     public static Aula crear(Inscripcion inscripcion, Integer calificacion, LocalDate fechaRegistro){
         return Aula.builder()
                 .build();
+    }
+
+    public void actualizar(){
+
     }
 
 }

@@ -1,10 +1,12 @@
 package com.alejandro.escuela.entities;
 
+import com.alejandro.escuela.exceptions.DatoInvalidoException;
 import com.alejandro.escuela.utils.StringCustomUtils;
 import com.alejandro.escuela.utils.ValoresNumericosUtils;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.boot.CacheRegionDefinition;
+
+import java.util.List;
 
 @Entity
 @Table(name = "CURSOS")
@@ -16,7 +18,7 @@ public class Curso {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_CURSO", length = 10)
-    private Long idCurso;
+    private Long id;
 
     @Column(name = "NOMBRE", length = 100, nullable = false, unique = true)
     private String nombre;
@@ -26,6 +28,18 @@ public class Curso {
 
     @Column(name = "CREDITOS", length = 2, nullable = false)
     private Integer creditos;
+
+    //Relaciones
+    @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL)
+    private List<Grupo> grupos;
+
+
+    public void agregarGrupo(Grupo grupo){
+        if (grupo == null)
+            throw new DatoInvalidoException("El grupo es requerido");
+
+        this.grupos.add(grupo);
+    }
 
 
 

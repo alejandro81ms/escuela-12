@@ -1,12 +1,16 @@
 package com.alejandro.escuela.entities;
 
 
+import com.alejandro.escuela.exceptions.DatoInvalidoException;
 import com.alejandro.escuela.utils.StringCustomUtils;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "MAESTROS")
@@ -35,10 +39,22 @@ public class Maestro {
     @Column(name = "TELEFONO", length = 10, nullable = false, unique = true)
     private String telefono;
 
+    //relaciones
+    @OneToMany(mappedBy = "maestro", cascade = CascadeType.ALL)
+    private List<Grupo> grupos;
+
+
+    public void agregarGrupo(Grupo grupo){
+        if (grupo == null)
+            throw new DatoInvalidoException("El grupo es requerido");
+        this.grupos.add(grupo);
+
+    }
+
 
     public static Maestro crear(
             String nombre, String apellidoPaterno, String apellidoMaterno,
-            String email, String telefono){
+            String email, String telefono, Grupo grupo){
 
         validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, telefono);
 
@@ -46,8 +62,9 @@ public class Maestro {
                 .nombre(nombre.trim())
                 .apellidoPaterno(apellidoPaterno.trim())
                 .apellidoMaterno(apellidoMaterno.trim())
-                .email(email.trim())
-                .telefono(telefono.trim())
+                .email(email)
+                .telefono(telefono)
+                .grupos(new ArrayList<>())
                 .build();
     }
 
@@ -58,7 +75,7 @@ public class Maestro {
         this.nombre=nombre.trim();
         this.apellidoPaterno = apellidoPaterno.trim();
         this.apellidoMaterno = apellidoMaterno.trim();
-        this.email = email.trim();
+        this.email = email;
         this.telefono = telefono;
     }
 
@@ -77,9 +94,9 @@ public class Maestro {
                 "El apellido paterno tiene que tener entre 3 y 50 caracteres");
 
 
-        StringCustomUtils.validarNoVacio(apellidoPaterno,
+        StringCustomUtils.validarNoVacio(apellidoMaterno,
                 "El apellido materno es requerido");
-        StringCustomUtils.validarTamanio(apellidoPaterno, 3, 50,
+        StringCustomUtils.validarTamanio(apellidoMaterno, 3, 50,
                 "El apellido materno tiene que tener entre 3 y 50 caracteres");
 
         StringCustomUtils.validarNoVacio(email,
