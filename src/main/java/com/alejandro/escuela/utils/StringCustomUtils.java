@@ -9,13 +9,14 @@ public class StringCustomUtils {
 
     public static final DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyy");
 
+
     public static String localDateString(LocalDate fecha){
         return fecha == null ? null : fecha.format(formato);
     }
 
     public static <T> void validarDatoVacioGenerico(T texto, String mensaje){
         if (texto == null){
-            throw new DatoInvalidoException(texto + " es requerido");
+            throw new DatoInvalidoException(mensaje);
         }
     }
 
@@ -27,7 +28,13 @@ public class StringCustomUtils {
     public static void validarTamanio(String texto, Integer min, Integer max, String mensaje) {
         validarNoVacio(texto, mensaje);
 
-        if (texto.length() < min || texto.length() > max)
+        int longitud = texto.trim().length();
+        if (longitud < min || longitud > max)
+            throw new DatoInvalidoException(mensaje);
+    }
+
+    public static void validarFormato(String texto, String formato, String mensaje) {
+        if (texto == null || !texto.trim().matches(formato))
             throw new DatoInvalidoException(mensaje);
     }
 
