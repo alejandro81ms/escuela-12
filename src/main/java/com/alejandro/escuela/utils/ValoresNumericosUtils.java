@@ -21,6 +21,12 @@ public class ValoresNumericosUtils {
 
     }
 
+    public static void validarMaximo(Integer numero, int maximo, String mensaje) {
+        validarNumeroRequerido(numero, mensaje);
+        if (numero > maximo)
+            throw new DatoInvalidoException(mensaje);
+    }
+
     public static void validarBigDecimalPositivo (BigDecimal numero, String mensaje){
 
         validarNumeroRequerido(numero, mensaje);
